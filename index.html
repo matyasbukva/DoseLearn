@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DoseLearn · weaning duration estimate (research prototype)</title>
+<meta name="description" content="Estimates how long sedation weaning is likely to take in a mechanically ventilated child, from information available at the start of weaning. Research prototype of the PAIN study.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <span class="wordmark">DoseLearn</span>
+      <span class="tagline" data-i18n="tagline">Sedation weaning duration estimate · PICU · research prototype</span>
+    </div>
+    <nav class="lang" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="hu" aria-pressed="false">HU</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="notice" data-i18n-html="notice"></p>
+
+  <div class="layout">
+    <!-- INPUTS -->
+    <form id="inputs" class="panel inputs" autocomplete="off" novalidate>
+      <h2 data-i18n="inputsTitle">At the start of weaning</h2>
+
+      <div class="field">
+        <label for="age" data-i18n="age">Age</label>
+        <div class="control"><input id="age" name="age" type="number" inputmode="decimal" min="0" max="216" step="any" required><span class="unit" data-i18n="months">months</span></div>
+        <p class="hint" id="age-echo"></p>
+      </div>
+      <div class="field">
+        <label for="weight" data-i18n="weight">Weight</label>
+        <div class="control"><input id="weight" name="weight" type="number" inputmode="decimal" min="0.3" max="150" step="any" required><span class="unit">kg</span></div>
+      </div>
+      <div class="field">
+        <label for="sed" data-i18n="sed">Sedation before weaning</label>
+        <div class="control"><input id="sed" name="sed" type="number" inputmode="decimal" min="0" max="120" step="any" required><span class="unit" data-i18n="days">days</span></div>
+      </div>
+
+      <fieldset class="doses">
+        <legend data-i18n="dosesTitle">Cumulative dose up to the start of weaning</legend>
+        <div class="field">
+          <label for="benzo"><span data-i18n="benzo">Benzodiazepine</span> <span class="sub" data-i18n="benzoEq">midazolam equivalent</span></label>
+          <div class="control"><input id="benzo" name="benzo" type="number" inputmode="decimal" min="0" step="any" required><span class="unit">mg/kg</span></div>
+        </div>
+        <div class="field">
+          <label for="opioid"><span data-i18n="opioid">Opioid</span> <span class="sub" data-i18n="opioidEq">fentanyl equivalent</span></label>
+          <div class="control"><input id="opioid" name="opioid" type="number" inputmode="decimal" min="0" step="any" required>
+            <select id="opioid-unit" class="unit-select" aria-label="Unit"><option value="mg">mg/kg</option><option value="ug">µg/kg</option></select></div>
+        </div>
+        <div class="field">
+          <label for="clon"><span data-i18n="clon">Clonidine</span></label>
+          <div class="control"><input id="clon" name="clon" type="number" inputmode="decimal" min="0" step="any" required>
+            <select id="clon-unit" class="unit-select" aria-label="Unit"><option value="mg">mg/kg</option><option value="ug">µg/kg</option></select></div>
+        </div>
+        <p class="hint" data-i18n="zeroHint">Enter 0 if the drug was not given.</p>
+      </fieldset>
+
+      <fieldset class="risk">
+        <legend data-i18n="riskTitle">Protocol weaning risk category</legend>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="risk" value="1"><span data-i18n="risk1">Low</span></label>
+          <label><input type="radio" name="risk" value="2"><span data-i18n="risk2">Moderate</span></label>
+          <label><input type="radio" name="risk" value="3"><span data-i18n="risk3">High</span></label>
+        </div>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="button" id="example" class="btn-quiet" data-i18n="example">Fill in an example</button>
+        <button type="reset" id="clear" class="btn-quiet" data-i18n="clear">Clear</button>
+      </div>
+    </form>
+
+    <!-- RESULTS -->
+    <section class="panel results" aria-live="polite">
+      <div id="empty" class="empty">
+        <h2 data-i18n="resultsTitle">Estimate</h2>
+        <p data-i18n="emptyText">Fill in all fields on the left. The estimate updates as you type; nothing is sent anywhere.</p>
+      </div>
+
+      <div id="filled" hidden>
+        <div class="headline">
+          <div>
+            <p class="eyebrow" data-i18n="totalLabel">Expected total weaning duration</p>
+            <p class="big"><span id="total-point"></span> <span class="big-unit" data-i18n="daysShort">days</span></p>
+            <p class="range"><span data-i18n="range80">80% of similar children:</span> <strong id="total-range"></strong></p>
+          </div>
+          <div class="vs" id="vs-protocol"></div>
+        </div>
+
+        <figure class="timeline">
+          <svg id="chart" role="img" aria-labelledby="chart-desc"></svg>
+          <figcaption id="chart-desc" class="legend">
+            <span class="key key-point"></span><span data-i18n="legendPoint">estimate</span>
+            <span class="key key-band"></span><span data-i18n="legendBand">80% range</span>
+            <span class="key key-plan"></span><span data-i18n="legendPlan">protocol schedule for the selected category</span>
+          </figcaption>
+        </figure>
+
+        <div id="warnings" class="warnings" hidden></div>
+
+        <div class="why">
+          <h3 data-i18n="whyTitle">What drives this estimate</h3>
+          <p class="hint" id="why-intro"></p>
+          <div id="why-bars" class="why-bars"></div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="copy" class="btn" data-i18n="copy">Copy summary</button>
+          <button type="button" id="share" class="btn-quiet" data-i18n="share">Copy link with these inputs</button>
+          <button type="button" id="print" class="btn-quiet" data-i18n="print">Print</button>
+          <span id="copied" class="copied" role="status"></span>
+        </div>
+
+        <details class="explore">
+          <summary data-i18n="exploreTitle">Exploratory: minimum tolerated weaning duration</summary>
+          <p id="explore-text"></p>
+          <p class="hint" data-i18n="exploreNote">Censored log-normal model: weaning in children without withdrawal (WAT-1 &gt; 4) is treated as an upper bound of the duration they needed. Mainly driven by opioid exposure. Not validated; it must not be used to shorten weaning.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about">
+    <div class="about-col">
+      <h2 data-i18n="aboutTitle">About the model</h2>
+      <div data-i18n-html="aboutText"></div>
+    </div>
+    <div class="about-col">
+      <h2 data-i18n="perfTitle">Accuracy in the study cohort</h2>
+      <table class="perf" id="perf"></table>
+      <p class="hint" data-i18n-html="perfNote"></p>
+    </div>
+    <div class="about-col wide">
+      <details>
+        <summary data-i18n="eqTitle">Model equations</summary>
+        <div id="equations"></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p data-i18n-html="footText"></p>
+    <p class="check" id="selfcheck"></p>
+  </div>
+</footer>
+
+<script src="model/model.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

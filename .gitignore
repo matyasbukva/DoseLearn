@@ -1,0 +1,10 @@
+node_modules/
+_site/
+.DS_Store
+# never commit patient-level data
+*.csv
+*.xlsx
+*.xls
+*.sav
+*.rds
+*.RData
