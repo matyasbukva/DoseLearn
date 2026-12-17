@@ -81,6 +81,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .range strong { color: var(--ink); }
 .vs { font-size: 0.86rem; color: var(--ink-2); max-width: 52ch; }
 .vs strong { color: var(--ink); font-weight: 600; }
+.vs p { margin: 0 0 6px; }
 
 .timeline { margin: 14px 0 4px; }
 #chart { display: block; width: 100%; height: auto; overflow: visible; }
