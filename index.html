@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,20 +14,28 @@
       <span class="wordmark">DoseLearn</span>
       <span class="tagline" data-i18n="tagline">Sedation weaning duration estimate · PICU · research prototype</span>
     </div>
-    <nav class="lang" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="hu" aria-pressed="false">HU</button>
-    </nav>
+    <div class="top-right">
+      <nav class="sections" aria-label="Sections">
+        <a href="#calc" data-i18n="navCalc">Calculator</a>
+        <a href="#howto" data-i18n="navHow">How to read</a>
+        <a href="#about" data-i18n="navAbout">About the model</a>
+      </nav>
+      <nav class="lang" aria-label="Language">
+        <button type="button" data-lang="hu" aria-pressed="true">HU</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </nav>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
   <p class="notice" data-i18n-html="notice"></p>
 
-  <div class="layout">
+  <div class="layout" id="calc">
     <!-- INPUTS -->
     <form id="inputs" class="panel inputs" autocomplete="off" novalidate>
-      <h2 data-i18n="inputsTitle">At the start of weaning</h2>
+      <h2><span class="step">1</span><span data-i18n="inputsTitle">At the start of weaning</span></h2>
+      <p class="hint lead-hint" data-i18n="inputsNote"></p>
 
       <div class="field">
         <label for="age" data-i18n="age">Age</label>
@@ -79,9 +87,16 @@
 
     <!-- RESULTS -->
     <section class="panel results" aria-live="polite">
+      <h2><span class="step">2</span><span data-i18n="resultsTitle">Estimate</span></h2>
       <div id="empty" class="empty">
-        <h2 data-i18n="resultsTitle">Estimate</h2>
         <p data-i18n="emptyText">Fill in all fields on the left. The estimate updates as you type; nothing is sent anywhere.</p>
+        <p class="empty-list-title" data-i18n="emptyListTitle"></p>
+        <ol class="empty-list">
+          <li data-i18n="emptyItem1"></li>
+          <li data-i18n="emptyItem2"></li>
+          <li data-i18n="emptyItem3"></li>
+          <li data-i18n="emptyItem4"></li>
+        </ol>
       </div>
 
       <div id="filled" hidden>
@@ -91,9 +106,17 @@
             <p class="big"><span id="total-point"></span> <span class="big-unit" data-i18n="daysShort">days</span></p>
             <p class="range"><span data-i18n="range80">80% of similar children:</span> <strong id="total-range"></strong></p>
           </div>
-          <div class="vs"><p id="vs-protocol"></p><p class="hint" data-i18n="protocolRule"></p></div>
         </div>
 
+        <section class="block vs">
+          <h3 data-i18n="secProtocol"></h3>
+          <p id="vs-protocol"></p>
+          <p class="hint" data-i18n="protocolRule"></p>
+        </section>
+
+        <section class="block">
+        <h3 data-i18n="secTimeline"></h3>
+        <p class="hint" data-i18n="secTimelineNote"></p>
         <figure class="timeline">
           <svg id="chart" role="img" aria-labelledby="chart-desc"></svg>
           <figcaption id="chart-desc" class="legend">
@@ -102,10 +125,11 @@
             <span class="key key-plan"></span><span data-i18n="legendPlan">protocol schedule for the selected category</span>
           </figcaption>
         </figure>
+        </section>
 
         <div id="warnings" class="warnings" hidden></div>
 
-        <div class="why">
+        <div class="why block">
           <h3 data-i18n="whyTitle">What drives this estimate</h3>
           <p class="hint" id="why-intro"></p>
           <div id="why-bars" class="why-bars"></div>
@@ -127,10 +151,23 @@
     </section>
   </div>
 
+  <!-- HOW TO READ -->
+  <section class="howto" id="howto">
+    <h2><span class="step">3</span><span data-i18n="howTitle"></span></h2>
+    <dl class="howto-list">
+      <div><dt data-i18n="how1t"></dt><dd data-i18n="how1d"></dd></div>
+      <div><dt data-i18n="how2t"></dt><dd data-i18n="how2d"></dd></div>
+      <div><dt data-i18n="how3t"></dt><dd data-i18n="how3d"></dd></div>
+      <div><dt data-i18n="how4t"></dt><dd data-i18n="how4d"></dd></div>
+      <div><dt data-i18n="how5t"></dt><dd data-i18n="how5d"></dd></div>
+      <div><dt data-i18n="how6t"></dt><dd data-i18n="how6d"></dd></div>
+    </dl>
+  </section>
+
   <!-- ABOUT -->
-  <section class="about">
+  <section class="about" id="about">
     <div class="about-col">
-      <h2 data-i18n="aboutTitle">About the model</h2>
+      <h2><span class="step">4</span><span data-i18n="aboutTitle">About the model</span></h2>
       <div data-i18n-html="aboutText"></div>
     </div>
     <div class="about-col">
