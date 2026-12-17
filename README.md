@@ -11,7 +11,7 @@ externally validated.
 
 *Magyarul:* a DoseLearn a leszoktatás kezdetén ismert adatokból becsli a szedáció leépítésének
 várható hosszát (teljes és szerenként), 80%-os tartománnyal, a protokoll ütemezésével összevetve.
-Kizárólag kutatási célra; dózisjavaslatot nem ad. A felület magyar és angol nyelvű.
+Kizárólag kutatási célra; dózisjavaslatot nem ad. A felület angol (alapértelmezett) és magyar nyelvű.
 
 ## What it shows
 

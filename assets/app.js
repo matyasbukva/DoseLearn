@@ -9,7 +9,7 @@
     { id: "benzodiazepine", input: "benzo", row: "rowBenzo" },
     { id: "clonidine", input: "clon", row: "rowClon" }
   ];
-  var lang = "hu";
+  var lang = "en";
   var $ = function (id) { return document.getElementById(id); };
   function t(k) { return (I18N[lang] && I18N[lang][k] !== undefined) ? I18N[lang][k] : I18N.en[k]; }
   function fill(s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k] !== undefined ? o[k] : ""; }); }
@@ -332,7 +332,7 @@
     readHash();
     window.addEventListener("hashchange", function () { if (readHash()) render(); });
     var saved = null; try { saved = localStorage.getItem("doselearn-lang"); } catch (e) {}
-    applyLang(saved === "en" ? "en" : "hu");
+    applyLang(saved === "hu" ? "hu" : "en");
   });
 
   window.DoseLearn = { predict: predict, aftMedian: aftMedian, selfCheck: selfCheck, transform: transform };
